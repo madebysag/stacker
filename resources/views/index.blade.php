@@ -6,6 +6,7 @@
 
         <title>Stacker - your task tracker</title>
         <link rel="stylesheet" href="{{ asset("/css/app.css") }}" />
+        <script type="module" src="/js/index.js"></script>
 
     </head>
     <body>
@@ -13,14 +14,17 @@
             <div class="logo">S T A C K E R</div>
             <p>Your minimalistic task tracker</p>
         </header>
+        
+        <section class="empty">
+            <img src="/static/big trash.svg" alt="Empty Can" />
+            <h4>No task stacked</h4>
+            <p>Click the button below to start <em>stacking</em></p>
+            <button class="add_btn"><img src="/static/plus.svg" alt="Add Icon"></button>
+        </section>
+
         <form>
             <main>
-                <div class="empty" hidden>
-                    <img src="/static/big trash.svg" alt="Empty Can" />
-                    <h4>No task stacked</h4>
-                    <p>Click the button below to start <em>stacking</em></p>
-                    <button class="add_btn"><img src="/static/plus.svg" alt="Add Icon"></button>
-                </div>
+                {{-- <x-task></x-task>
                 <x-task></x-task>
                 <x-task></x-task>
                 <x-task></x-task>
@@ -30,11 +34,12 @@
                 <x-task></x-task>
                 <x-task></x-task>
                 <x-task></x-task>
-                <x-task></x-task>
-                <x-task></x-task>
-                <x-task></x-task>
+                <x-task></x-task> --}}
             </main>
         </form>
+
+        <template> <x-task></x-task> </template>
+
         <footer>
             <button><img src="/static/plus.svg" alt="Add Icon" /></button>
             <small>BUILT BY MADEBYSAG</small>
