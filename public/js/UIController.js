@@ -40,7 +40,7 @@ class UIController {
     addTask() {
         const task = this.taskTemplate.content.cloneNode(true)
 
-        this.addTaskEvents(task.firstElementChild)
+        this.addTaskEvents(task.firstElementChild)  // Because <template> returns a #Document_Fragment
 
         this.tasksContainer.appendChild(task)
     }
@@ -66,6 +66,11 @@ class UIController {
                 e.currentTarget.classList.remove("open")
             }
             
+        })
+
+        const title = task.querySelector(".task_title") 
+        title.addEventListener("focus", e => {
+            task.classList.add("open")
         })
     }
 }
