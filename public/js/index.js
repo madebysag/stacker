@@ -6,6 +6,14 @@ const emptyStateElement = document.querySelector("body > section.empty")
 const tasksContainer = document.querySelector("body > form > main")
 const footerBtn = document.querySelector("footer > button")
 
+const taskTemplate = document.querySelector("#taskTemplate")
+
+
 // Inits
-const ui = new UIController(emptyStateElement, tasksContainer, footerBtn)
+const ui = new UIController(
+    emptyStateElement,
+    tasksContainer,
+    footerBtn,
+    taskTemplate
+)
 
