@@ -1,4 +1,4 @@
-<div class="task" draggable="true" > 
+<div class="task"> 
     <div class="head">
         <button type="button" class="grab" style="background-image: url('/static/drag.svg')" aria-label="Drag or Grab Icon"></button>
         <input class="task_title" type="text" name="title" id="taskTitle" placeholder="Task title here...">

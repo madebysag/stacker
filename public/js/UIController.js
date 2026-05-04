@@ -1,3 +1,5 @@
+import TaskEvent from "./TaskEvent.js";
+
 class UIController {
     constructor(emptyStateElement, tasksContainer, footerBtn, taskTemplate) {
         this.emptyStateElement = emptyStateElement
@@ -17,6 +19,8 @@ class UIController {
                 
             })
         })
+
+        this.eventManager = new TaskEvent(this, this.tasksContainer)
     }
 
     checkEmptyState(tasksContainer = this.tasksContainer) {
@@ -40,39 +44,11 @@ class UIController {
     addTask() {
         const task = this.taskTemplate.content.cloneNode(true)
 
-        this.addTaskEvents(task.firstElementChild)  // Because <template> returns a #Document_Fragment
+        this.eventManager.add(task.firstElementChild)  // Because <template> returns a #Document_Fragment
 
         this.tasksContainer.appendChild(task)
     }
 
-    addTaskEvents(task) {
-        
-        task.addEventListener("click", e => {
-
-            //If Delete button is click
-            if(e.target.classList.contains("delete_btn")) {                
-                e.currentTarget.remove()
-
-                this.checkEmptyState()
-            }
-
-            //If Check button is click
-            if(e.target.classList.contains("check_btn")) {                
-                e.currentTarget.classList.remove("open")
-            }
-
-            //If Cancel button is click
-            if(e.target.classList.contains("cancel_btn")) {                
-                e.currentTarget.classList.remove("open")
-            }
-            
-        })
-
-        const title = task.querySelector(".task_title") 
-        title.addEventListener("focus", e => {
-            task.classList.add("open")
-        })
-    }
 }
 
 export default UIController;
