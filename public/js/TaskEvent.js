@@ -49,6 +49,10 @@ class TaskEvent {
     }
     
     handleClick(e) {        
+        console.log(e)
+        console.log("Y pos", e.y)
+        console.log("Page Y pos", e.pageY)
+        console.log("client Y pos", e.clientY)
         //If Delete button is click
         if(e.target.classList.contains("delete_btn")) {                
             e.currentTarget.remove()
@@ -84,7 +88,7 @@ class TaskEvent {
         
         if (e.target.classList.contains("grab")) {
             const task = e.target.parentElement.parentElement
-            task.style.transform = `translateY(${e.y - task.offsetTop - 24}px)`
+            task.style.transform = `translateY(${e.pageY - task.offsetTop - (e.target.clientHeight / 2)}px)`
             
             console.dir(task)
         }
