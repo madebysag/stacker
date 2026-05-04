@@ -48,6 +48,7 @@ header {
     display: flex;
     flex-direction: column;
     align-items: center;
+    z-index: 50;
 }
 
 header > .logo {
@@ -92,7 +93,6 @@ main > .task {
     display: flex;
     flex-direction: column;
     justify-content: stretch;
-    position: relative;
 }
 
 main > .task.open {
@@ -105,6 +105,7 @@ main > .task.over {
 }
 
 main > .task.dragging {
+    position: relative;
     z-index: 20;
     opacity: 0.5;
 }

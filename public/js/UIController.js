@@ -10,7 +10,7 @@ class UIController {
         // check if no tasks
         this.checkEmptyState(this.tasksContainer);
 
-        // add Event listeners
+        // add Event listeners for add buttons
         [this.footerBtn, this.emptyStateElement.querySelector(".add_btn")].forEach(btn => {
             btn.addEventListener("click", e => {
                 this.addTask()
@@ -47,6 +47,14 @@ class UIController {
         this.eventManager.add(task.firstElementChild)  // Because <template> returns a #Document_Fragment
 
         this.tasksContainer.appendChild(task)
+    }
+
+    removeTask(task) {
+        
+        task.remove()
+
+        this.checkEmptyState()
+
     }
 
 }
