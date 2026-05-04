@@ -72,16 +72,22 @@ class TaskEvent {
     }
 
     handlePointerDown(e) {
-        this.tasksContainer.addEventListener("pointermove", this.bindedHandlePointerMove)
 
-        console.log("Clicked and Event start");
+        const task = e.target.parentElement.parentElement
+
+        task.classList.add("dragging")
+        
+        this.tasksContainer.addEventListener("pointermove", this.bindedHandlePointerMove)
         
     }
     
     handlePointerUp(e) {
+        const task = e.target.parentElement.parentElement
+    
+        task.classList.remove("dragging")
+
         this.tasksContainer.removeEventListener("pointermove", this.bindedHandlePointerMove)
         
-        console.log("Event end");
     }
     
     handlePointerMove(e) {    

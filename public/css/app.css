@@ -92,6 +92,7 @@ main > .task {
     display: flex;
     flex-direction: column;
     justify-content: stretch;
+    position: relative;
 }
 
 main > .task.open {
@@ -101,6 +102,11 @@ main > .task.open {
 
 main > .task.over {
     outline: 5px solid var(--teal);
+}
+
+main > .task.dragging {
+    z-index: 20;
+    opacity: 0.5;
 }
 
 main > .task > div.head {
