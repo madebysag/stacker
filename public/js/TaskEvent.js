@@ -6,8 +6,6 @@ class TaskEvent {
 
         this.currentTask = null
 
-        this.taskMap = new Map()
-
 
         // to not lose "this" context - Binded methods
         this.bindedHandlePointerMove = this.handlePointerMove.bind(this)
@@ -52,6 +50,7 @@ class TaskEvent {
 
         const title = task.querySelector(".task_title") 
         title.addEventListener("focus", this.handleFocus)
+
 
     }
 
@@ -111,21 +110,36 @@ class TaskEvent {
             this.currentTask.classList.add("dragging")
             
             this.tasksContainer.addEventListener("pointermove", this.bindedHandlePointerMove)
+
+            // UI Changes
+            this.ui.startDrag()
         }
+
     }
     
     handlePointerUp(e) {
         
-        if (this.currentTask && this.currentTask.classList.contains("dragging")) this.currentTask.classList.remove("dragging")
+        if (this.currentTask && this.currentTask.classList.contains("dragging")){
+            
+            this.currentTask.classList.remove("dragging")
 
+            // UI Changes
+            this.ui.endDrag(this.currentTask)
+             
+        }
+        
         this.tasksContainer.removeEventListener("pointermove", this.bindedHandlePointerMove)
     }
     
     handlePointerMove(e) {    
                 
-        // const task = e.target.parentElement.parentElement
-        this.currentTask.style.transform = `translateY(${e.pageY - this.currentTask.offsetTop - (this.currentTask.clientHeight / 2)}px)`
-        
+        const translateY = e.pageY - this.currentTask.offsetTop - (this.currentTask.clientHeight / 2)
+        this.currentTask.style.transform = `translateY(${translateY}px)`
+        this.currentTask.dataset.translateY = translateY
+
+        // UI Changes
+        this.ui.onDrag(this.currentTask)
+
     }
 }
 

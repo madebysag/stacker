@@ -23,8 +23,8 @@
         </section>
 
         <form>
-            <main>
-                {{-- <x-task></x-task>
+            <div class="indicator"></div>
+            <main>{{-- <x-task></x-task>
                 <x-task></x-task>
                 <x-task></x-task>
                 <x-task></x-task>
@@ -34,8 +34,7 @@
                 <x-task></x-task>
                 <x-task></x-task>
                 <x-task></x-task>
-                <x-task></x-task> --}}
-            </main>
+                <x-task></x-task> --}}</main>
         </form>
 
         <template id="taskTemplate"><x-task></x-task></template>
